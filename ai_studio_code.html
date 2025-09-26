@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動物性格測驗</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        h1 {
+            font-size: 2.8em;
+            margin-top: 0;
+            color: #1a4f70;
+        }
+        h2 {
+            font-size: 2em;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        .animal-profiles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+        .animal-card {
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            padding: 15px;
+            width: calc(33% - 20px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        .animal-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid #3498db;
+        }
+        .animal-card h4 {
+            color: #2980b9;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+        }
+        .animal-card p {
+            font-size: 0.9em;
+            color: #555;
+        }
+        .question-block {
+            background-color: #fcfcfc;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .question-block p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        .options label {
+            display: block;
+            background-color: #e8f0fe;
+            border: 1px solid #cce0ff;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+            font-size: 1.1em;
+            color: #4a6fa3;
+            display: flex;
+            align-items: center;
+        }
+        .options label:hover {
+            background-color: #d6e6ff;
+            border-color: #a4c4ff;
+        }
+        .options input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: #3498db;
+        }
+        button {
+            display: block;
+            width: 250px;
+            padding: 18px 25px;
+            margin: 40px auto 20px auto;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.4em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 5px 12px rgba(40, 167, 69, 0.3);
+        }
+        button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        #results {
+            background-color: #e6f7ff;
+            border: 1px solid #b3e0ff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 1.4em;
+            color: #0056b3;
+            display: none; /* 初始隱藏 */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        #results h3 {
+            color: #004085;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        #results p {
+            margin-bottom: 10px;
+        }
+        #results img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: 20px;
+            border: 3px solid #007bff;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #777;
+            text-align: center;
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 25px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            h2 {
+                font-size: 1.6em;
+            }
+            .animal-card {
+                width: calc(50% - 20px);
+            }
+            .question-block p {
+                font-size: 1.1em;
+            }
+            .options label {
+                font-size: 1em;
+                padding: 12px 15px;
+            }
+            button {
+                width: 200px;
+                font-size: 1.2em;
+                padding: 15px 20px;
+            }
+            #results {
+                font-size: 1.2em;
+            }
+            #results img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.4em;
+            }
+            .animal-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>動物性格測驗</h1>
+        <p style="text-align: center; font-size: 1.1em; color: #555;">透過這個有趣的測驗，探索你的內在動物性格！</p>
+
+        <h2>測驗性格人物架構</h2>
+        <div class="animal-profiles">
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/lion%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="獅子">
+                <h4>獅子</h4>
+                <p>勇敢、領袖型、果斷、有時可能過於強勢。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/rabbit%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="兔子">
+                <h4>兔子</h4>
+                <p>溫和、敏感、容易緊張，但也非常親切和善。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/fox%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="狐狸">
+                <h4>狐狸</h4>
+                <p>聰明、狡猾、適應力強，善於處理各種情況。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/elephant%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="大象">
+                <h4>大象</h4>
+                <p>穩重、可靠、有耐性，對於長期關係和目標具有堅定的態度。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/dolphin%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="海豚">
+                <h4>海豚</h4>
+                <p>開朗、社交、富有同情心，重視與他人的互動。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/crow%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="烏鴉">
+                <h4>烏鴉</h4>
+                <p>智慧、分析能力強、喜歡思考，有時顯得冷漠。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/cat%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="貓">
+                <h4>貓</h4>
+                <p>獨立、自由、喜歡控制自己的生活節奏，有時會顯得高冷。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/dog%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="狗">
+                <h4>狗</h4>
+                <p>忠誠、善良、樂於助人，非常重視家庭和友誼。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/horse%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="馬">
+                <h4>馬</h4>
+                <p>活力充沛、充滿自信，熱衷於挑戰，喜歡自由。</p>
+            </div>
+            <div class="animal-card">
+                <img src="https://image.pollinations.ai/prompt/bear%20head%20cartoon%20icon?width=100&height=100&dither=true" alt="熊">
+                <h4>熊</h4>
+                <p>內斂、獨立、有時顯得沉默寡言，但對於自己關心的人非常保護。</p>
+            </div>
+        </div>
+
+        <h2>測驗問題</h2>
+        <form id="personalityQuiz">
+            <div class="question-block">
+                <p>1. 當你進入一個派對時，你會怎麼做？</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="5"> A. 主動與每個人打招呼，和所有人交談。</label> <!-- 海豚 -->
+                    <label><input type="radio" name="q1" value="7"> B. 找一個角落觀察一會兒，再慢慢加入。</label> <!-- 貓 -->
+                    <label><input type="radio" name="q1" value="8"> C. 直接和幾個熟悉的朋友聊聊。</label> <!-- 狗 -->
+                    <label><input type="radio" name="q1" value="2"> D. 儘量避免注意力集中在自己身上。</label> <!-- 兔子 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>2. 面對一個重要決策時，你通常會：</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="1"> A. 立刻決定，依照直覺行事。</label> <!-- 獅子 -->
+                    <label><input type="radio" name="q2" value="6"> B. 花時間考慮所有可能的後果。</label> <!-- 烏鴉 -->
+                    <label><input type="radio" name="q2" value="8"> C. 徵求他人意見，再做決定。</label> <!-- 狗 -->
+                    <label><input type="radio" name="q2" value="2"> D. 拖延，避免做決定。</label> <!-- 兔子 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>3. 你對於長期目標的態度是什麼？</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="4"> A. 永遠專注且不輕易放棄。</label> <!-- 大象 -->
+                    <label><input type="radio" name="q3" value="3"> B. 持續改變，根據情況調整目標。</label> <!-- 狐狸 -->
+                    <label><input type="radio" name="q3" value="9"> C. 在面對挑戰時更有動力。</label> <!-- 馬 -->
+                    <label><input type="radio" name="q3" value="2"> D. 對未來計劃會感到焦慮，常常會懷疑自己。</label> <!-- 兔子 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>4. 當你感到壓力山大的時候，你會怎麼處理？</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="5"> A. 找到能讓自己放鬆的方式，快速擺脫壓力。</label> <!-- 海豚 -->
+                    <label><input type="radio" name="q4" value="6"> B. 思考問題的根源，深入分析。</label> <!-- 烏鴉 -->
+                    <label><input type="radio" name="q4" value="8"> C. 找朋友聊聊，尋求支持。</label> <!-- 狗 -->
+                    <label><input type="radio" name="q4" value="7"> D. 避免面對問題，逃避一段時間。</label> <!-- 貓 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>5. 如果你遇到不公平的情況，你會：</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="1"> A. 站出來，為自己或他人發聲。</label> <!-- 獅子 -->
+                    <label><input type="radio" name="q5" value="3"> B. 深入探討事實，尋求公平解決的方案。</label> <!-- 狐狸 -->
+                    <label><input type="radio" name="q5" value="4"> C. 尋找妥協的方式，避免衝突。</label> <!-- 大象 -->
+                    <label><input type="radio" name="q5" value="2"> D. 嘗試忽略，保持沉默。</label> <!-- 兔子 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>6. 在工作或生活中，最吸引你的是：</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="9"> A. 快速的決策和能夠立即看到成果的機會。</label> <!-- 馬 -->
+                    <label><input type="radio" name="q6" value="5"> B. 和團隊合作，交流想法和創意。</label> <!-- 海豚 -->
+                    <label><input type="radio" name="q6" value="4"> C. 安全穩定，能夠慢慢實現目標。</label> <!-- 大象 -->
+                    <label><input type="radio" name="q6" value="6"> D. 持續挑戰自己的智慧，解決難題。</label> <!-- 烏鴉 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>7. 當你看到別人遇到困難時，你會怎麼做？</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="8"> A. 主動出手幫忙，提供解決方案。</label> <!-- 狗 -->
+                    <label><input type="radio" name="q7" value="5"> B. 提供安慰，讓對方知道自己不孤單。</label> <!-- 海豚 -->
+                    <label><input type="radio" name="q7" value="3"> C. 提出建議，幫助對方理清思路。</label> <!-- 狐狸 -->
+                    <label><input type="radio" name="q7" value="7"> D. 觀察並等待對方自己處理。</label> <!-- 貓 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>8. 當你有空閒時間時，你最喜歡做的是：</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="5"> A. 和朋友一起外出，參加社交活動。</label> <!-- 海豚 -->
+                    <label><input type="radio" name="q8" value="7"> B. 獨自沉浸於閱讀或冥想。</label> <!-- 貓 -->
+                    <label><input type="radio" name="q8" value="9"> C. 嘗試新活動或挑戰自己的極限。</label> <!-- 馬 -->
+                    <label><input type="radio" name="q8" value="4"> D. 在家中放鬆，享受寧靜時光。</label> <!-- 大象 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>9. 面對挑戰時，你通常的心態是：</p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="1"> A. 充滿信心，認為自己可以成功。</label> <!-- 獅子 -->
+                    <label><input type="radio" name="q9" value="6"> B. 思考挑戰的每一個細節，做好充分準備。</label> <!-- 烏鴉 -->
+                    <label><input type="radio" name="q9" value="8"> C. 保持冷靜，並尋求他人幫助。</label> <!-- 狗 -->
+                    <label><input type="radio" name="q9" value="2"> D. 覺得壓力大，但努力克服。</label> <!-- 兔子 -->
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p>10. 你認為友誼中最重要的元素是：</p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="8"> A. 互相支持和忠誠。</label> <!-- 狗 -->
+                    <label><input type="radio" name="q10" value="5"> B. 共同的興趣和開心的時光。</label> <!-- 海豚 -->
+                    <label><input type="radio" name="q10" value="3"> C. 深入的理解和真誠的交流。</label> <!-- 狐狸 -->
+                    <label><input type="radio" name="q10" value="7"> D. 互相尊重和獨立的空間。</label> <!-- 貓 -->
+                </div>
+            </div>
+
+            <button type="submit">查看我的動物性格！</button>
+        </form>
+
+        <div id="results" class="container">
+            <h3>你的內在動物是：<span id="animalType"></span>！</h3>
+            <p id="animalDescription"></p>
+            <img id="animalImage" src="" alt="你的動物形象">
+            <p style="margin-top: 20px; font-size: 0.9em; color: #666;">總得分：<span id="totalScore"></span></p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2023 動物性格測驗. All rights reserved.</p>
+    </div>
+
+    <script>
+        document.getElementById('personalityQuiz').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單預設提交行為
+
+            const questions = 10;
+            let scores = {}; // 用來儲存每個動物類型的總分
+            let selectedCount = 0;
+
+            // 初始化所有動物分數為 0
+            const animalMapping = {
+                1: '獅子', 2: '兔子', 3: '狐狸', 4: '大象', 5: '海豚',
+                6: '烏鴉', 7: '貓', 8: '狗', 9: '馬', 10: '熊' // 這裡的熊沒有在問題中，但保留以防未來擴展
+            };
+
+            for (let key in animalMapping) {
+                scores[animalMapping[key]] = 0;
+            }
+
+            // 定義每個問題選項對應的動物類型
+            const qToAnimalMap = {
+                'q1': { '5': '海豚', '7': '貓', '8': '狗', '2': '兔子' },
+                'q2': { '1': '獅子', '6': '烏鴉', '8': '狗', '2': '兔子' },
+                'q3': { '4': '大象', '3': '狐狸', '9': '馬', '2': '兔子' },
+                'q4': { '5': '海豚', '6': '烏鴉', '8': '狗', '7': '貓' },
+                'q5': { '1': '獅子', '3': '狐狸', '4': '大象', '2': '兔子' },
+                'q6': { '9': '馬', '5': '海豚', '4': '大象', '6': '烏鴉' },
+                'q7': { '8': '狗', '5': '海豚', '3': '狐狸', '7': '貓' },
+                'q8': { '5': '海豚', '7': '貓', '9': '馬', '4': '大象' },
+                'q9': { '1': '獅子', '6': '烏鴉', '8': '狗', '2': '兔子' },
+                'q10': { '8': '狗', '5': '海豚', '3': '狐狸', '7': '貓' }
+            };
+
+            // 遍歷所有問題，計算每個動物類型的分數
+            for (let i = 1; i <= questions; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption) {
+                    selectedCount++;
+                    const animalValue = selectedOption.value;
+                    const animalType = qToAnimalMap[`q${i}`][animalValue];
+                    if (animalType) {
+                        scores[animalType]++;
+                    }
+                }
+            }
+
+            if (selectedCount < questions) {
+                alert('請回答所有問題才能查看結果！');
+                return;
+            }
+
+            // 找到分數最高的動物類型
+            let maxScore = -1;
+            let resultAnimalType = '';
+            let resultDescription = '';
+            let resultImage = '';
+
+            // 定義動物描述和圖片 URL
+            const animalDetails = {
+                '獅子': {
+                    desc: '你是「獅子」，充滿自信，領袖型的你喜歡挑戰和冒險。你天生具有領導才能，敢於面對困難，但也可能因為過於強勢而讓周圍的人感到壓力。',
+                    img: 'https://image.pollinations.ai/prompt/confident%20leader%20lion%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '兔子': {
+                    desc: '你是「兔子」，敏感且溫和，有時容易焦慮，但也很善解人意。你重視和諧與安全感，對細節觀察入微，但有時會過於擔心，需要學習如何放鬆。',
+                    img: 'https://image.pollinations.ai/prompt/gentle%20sensitive%20rabbit%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '狐狸': {
+                    desc: '你是「狐狸」，聰明且靈活，擅長應對複雜情況。你思維敏捷，善於分析，總能找到解決問題的最佳方案，但有時可能會顯得有些狡猾。',
+                    img: 'https://image.pollinations.ai/prompt/clever%20adaptable%20fox%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '大象': {
+                    desc: '你是「大象」，穩重、可靠且有耐性，擅長長期計劃。你給人一種值得信賴的感覺，對於承諾堅定不移，但有時可能顯得固執。',
+                    img: 'https://image.pollinations.ai/prompt/stable%20reliable%20elephant%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '海豚': {
+                    desc: '你是「海豚」，開朗、社交、富有同情心，重視與他人的互動。你熱愛群體生活，總是能為周圍的人帶來歡樂，是個天生的協調者。',
+                    img: 'https://image.pollinations.ai/prompt/sociable%20empathetic%20dolphin%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '烏鴉': {
+                    desc: '你是「烏鴉」，智慧、分析能力強、喜歡思考，有時顯得冷漠。你擁有敏銳的洞察力，擅長解決複雜問題，但可能因為過於理性而忽略情感。',
+                    img: 'https://image.pollinations.ai/prompt/wise%20analytical%20crow%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '貓': {
+                    desc: '你是「貓」，獨立、自由、喜歡控制自己的生活節奏，有時會顯得高冷。你享受獨處，重視個人空間，但也對自己關心的人展現溫柔。',
+                    img: 'https://image.pollinations.ai/prompt/independent%20free-spirited%20cat%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '狗': {
+                    desc: '你是「狗」，忠誠、善良、樂於助人，非常重視家庭和友誼。你對朋友和家人全心全意，是個可靠的夥伴，但有時可能過於依賴他人。',
+                    img: 'https://image.pollinations.ai/prompt/loyal%20helpful%20dog%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '馬': {
+                    desc: '你是「馬」，活力充沛、充滿自信，熱衷於挑戰，喜歡自由。你精力旺盛，勇於嘗試新事物，追求個人成長和突破，是個不折不扣的冒險家。',
+                    img: 'https://image.pollinations.ai/prompt/energetic%20confident%20horse%20cartoon%20character?width=150&height=150&dither=true'
+                },
+                '熊': {
+                    desc: '你是「熊」，內斂、獨立、有時顯得沉默寡言，但對於自己關心的人非常保護。你雖然不善言辭，但內心溫暖，對重要的人展現出堅實的支持。',
+                    img: 'https://image.pollinations.ai/prompt/reserved%20protective%20bear%20cartoon%20character?width=150&height=150&dither=true'
+                }
+            };
+
+            // 尋找最高分，如果有多個最高分，則隨機選擇一個或按順序選擇第一個
+            let highestScoringAnimals = [];
+            for (let animal in scores) {
+                if (scores[animal] > maxScore) {
+                    maxScore = scores[animal];
+                    highestScoringAnimals = [animal];
+                } else if (scores[animal] === maxScore) {
+                    highestScoringAnimals.push(animal);
+                }
+            }
+
+            // 如果沒有回答問題 (所有分數都是 0)，預設為兔子或提示
+            if (maxScore === 0) {
+                 resultAnimalType = '未知動物';
+                 resultDescription = '似乎沒有足夠的資訊來判斷你的動物性格。請確保你已經回答了所有問題！';
+                 resultImage = ''; // 可以放一個預設的問號圖片
+            } else {
+                resultAnimalType = highestScoringAnimals[0]; // 選擇第一個最高分的動物
+                resultDescription = animalDetails[resultAnimalType].desc;
+                resultImage = animalDetails[resultAnimalType].img;
+            }
+
+
+            document.getElementById('animalType').innerText = resultAnimalType;
+            document.getElementById('animalDescription').innerText = resultDescription;
+            document.getElementById('animalImage').src = resultImage;
+            document.getElementById('totalScore').innerText = maxScore; // 這裡顯示最高分數
+            document.getElementById('results').style.display = 'block'; // 顯示結果區塊
+
+            // 平滑滾動到結果區塊
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
